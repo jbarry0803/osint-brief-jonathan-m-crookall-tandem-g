@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<!-- htmlaunch:enhanced:v2 -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22hsl(50%2C72%25%2C58%25)%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22hsl(80%2C72%25%2C44%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20text-anchor%3D%22middle%22%20font-family%3D%22ui-sans-serif%2Csystem-ui%2C-apple-system%2CSegoe%20UI%2Csans-serif%22%20font-size%3D%2238%22%20font-weight%3D%22800%22%20fill%3D%22%23ffffff%22%3EO%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#7b1441">
+<meta name="description" content="OSINT Brief — Jonathan M. Crookall · Tandem Group plc | deployed with HTMLaunch">
+<link rel="canonical" href="https://jbarry0803.github.io/osint-brief-jonathan-m-crookall-tandem-g/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OSINT Brief — Jonathan M. Crookall · Tandem Group plc">
+<meta property="og:title" content="OSINT Brief — Jonathan M. Crookall · Tandem Group plc">
+<meta property="og:description" content="OSINT Brief — Jonathan M. Crookall · Tandem Group plc | deployed with HTMLaunch">
+<meta property="og:url" content="https://jbarry0803.github.io/osint-brief-jonathan-m-crookall-tandem-g/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fjbarry0803.github.io%2Fosint-brief-jonathan-m-crookall-tandem-g%2F?w=1200&h=630">
+<meta property="og:image:alt" content="OSINT Brief — Jonathan M. Crookall · Tandem Group plc">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OSINT Brief — Jonathan M. Crookall · Tandem Group plc">
+<meta name="twitter:description" content="OSINT Brief — Jonathan M. Crookall · Tandem Group plc | deployed with HTMLaunch">
+<meta name="twitter:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fjbarry0803.github.io%2Fosint-brief-jonathan-m-crookall-tandem-g%2F?w=1200&h=630">
+<meta name="twitter:image:alt" content="OSINT Brief — Jonathan M. Crookall · Tandem Group plc">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSINT Brief — Jonathan M. Crookall · Tandem Group plc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0f1d2e;
+  --ink-soft: #2a3a4f;
+  --paper: #f4ecdc;
+  --paper-deep: #ece2cc;
+  --paper-shadow: #d8ccb1;
+  --rule: #1a2a3f;
+  --classified: #8a1c1c;
+  --classified-deep: #6a1414;
+  --accent: #c2823a;
+  --mute: #6b6052;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Newsreader', Georgia, serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 17px;
+  background-image:
+    radial-gradient(ellipse at top left, rgba(194,130,58,0.08), transparent 50%),
+    radial-gradient(ellipse at bottom right, rgba(138,28,28,0.04), transparent 50%),
+    repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(15,29,46,0.012) 2px, rgba(15,29,46,0.012) 4px);
+  min-height: 100vh;
+  padding: 0;
+}
+
+.dossier {
+  max-width: 980px;
+  margin: 0 auto;
+  background: var(--paper);
+  position: relative;
+  box-shadow: 0 0 60px rgba(0,0,0,0.08);
+}
+
+/* ===== TOP STRIP ===== */
+.top-strip {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 14px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.top-strip span:nth-child(2) { color: var(--accent); }
+
+/* ===== HEADER ===== */
+.header {
+  padding: 70px 60px 50px;
+  border-bottom: 3px double var(--rule);
+  position: relative;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: 30px; right: 60px;
+  width: 110px; height: 110px;
+  border: 2px solid var(--classified);
+  border-radius: 50%;
+  background: rgba(138,28,28,0.05);
+  display: flex;
+  transform: rotate(-12deg);
+}
+.stamp {
+  position: absolute;
+  top: 38px; right: 68px;
+  width: 94px; height: 94px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--classified);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-align: center;
+  transform: rotate(-12deg);
+  line-height: 1.3;
+}
+.stamp .stamp-big {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border-top: 1.5px solid var(--classified);
+  border-bottom: 1.5px solid var(--classified);
+  padding: 4px 0;
+  margin: 3px 0;
+  width: 100%;
+}
+
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  color: var(--classified);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  font-weight: 500;
+}
+.eyebrow::before {
+  content: '◆ ';
+  color: var(--accent);
+}
+h1.title {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-size: clamp(40px, 6vw, 68px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+h1.title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+.subject-line {
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 22px;
+  color: var(--ink-soft);
+  margin-top: 12px;
+  max-width: 680px;
+}
+.meta-row {
+  display: flex;
+  gap: 36px;
+  margin-top: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mute);
+  flex-wrap: wrap;
+}
+.meta-row span strong { color: var(--ink); font-weight: 700; }
+
+/* ===== VERDICT ===== */
+.verdict {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 50px 60px;
+  position: relative;
+}
+.verdict::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 60px; right: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+.verdict-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.verdict-headline {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: 32px;
+  line-height: 1.25;
+  color: var(--paper);
+  margin-bottom: 24px;
+  letter-spacing: -0.01em;
+}
+.verdict-headline strong {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--accent);
+}
+.verdict-body {
+  font-size: 17px;
+  line-height: 1.7;
+  color: rgba(244,236,220,0.85);
+  max-width: 780px;
+}
+
+.score-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 1px solid rgba(244,236,220,0.15);
+}
+.score {
+  text-align: left;
+}
+.score-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  color: rgba(244,236,220,0.5);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.score-bars {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 6px;
+}
+.bar {
+  height: 10px;
+  width: 18px;
+  background: rgba(244,236,220,0.12);
+}
+.bar.fill { background: var(--accent); }
+.score-note {
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-size: 13px;
+  color: rgba(244,236,220,0.65);
+}
+
+/* ===== SECTIONS ===== */
+section {
+  padding: 60px 60px;
+  border-bottom: 1px solid var(--paper-shadow);
+}
+.section-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  color: var(--classified);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-size: 38px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 32px;
+  color: var(--ink);
+}
+h2 em {
+  font-style: italic;
+  color: var(--ink-soft);
+}
+h3 {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: -0.005em;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+
+/* ===== SUBJECT FACTS ===== */
+.facts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--paper-shadow);
+  background: var(--paper-deep);
+}
+.fact {
+  padding: 22px 26px;
+  border-right: 1px solid var(--paper-shadow);
+  border-bottom: 1px solid var(--paper-shadow);
+}
+.fact:nth-child(2n) { border-right: none; }
+.fact:nth-last-child(-n+2) { border-bottom: none; }
+.fact-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--mute);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.fact-value {
+  font-family: 'Fraunces', serif;
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.fact-value small {
+  display: block;
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--mute);
+  margin-top: 3px;
+}
+
+/* ===== TIMELINE ===== */
+.timeline {
+  position: relative;
+  padding-left: 0;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 130px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--ink-soft);
+  opacity: 0.25;
+}
+.tl-item {
+  display: grid;
+  grid-template-columns: 110px 30px 1fr;
+  gap: 20px;
+  margin-bottom: 32px;
+  align-items: start;
+}
+.tl-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--classified);
+  font-weight: 600;
+  padding-top: 4px;
+  text-align: right;
+}
+.tl-dot {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+}
+.tl-dot::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  z-index: 2;
+}
+.tl-item.major .tl-dot::after {
+  background: var(--classified);
+  border-color: var(--classified);
+  width: 14px; height: 14px;
+}
+.tl-content h4 {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 18px;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+.tl-content p {
+  font-size: 15px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.tl-content .role-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--mute);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+/* ===== ASSESSMENT (strengths / concerns) ===== */
+.assess-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+.assess-col h3 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid;
+}
+.assess-col.strengths h3 { color: #2d5a3d; border-color: #2d5a3d; }
+.assess-col.concerns h3 { color: var(--classified); border-color: var(--classified); }
+.assess-col ul { list-style: none; }
+.assess-col li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--paper-shadow);
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+.assess-col li:last-child { border-bottom: none; }
+.assess-col li::before {
+  content: '＋';
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  color: #2d5a3d;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.assess-col.concerns li::before {
+  content: '−';
+  color: var(--classified);
+  font-size: 22px;
+  line-height: 1.05;
+}
+.assess-col li strong {
+  display: block;
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 3px;
+  color: var(--ink);
+}
+.assess-col li span {
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+/* ===== AFFILIATIONS ===== */
+.affils {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+.affil {
+  padding: 18px 22px;
+  background: var(--paper-deep);
+  border-left: 3px solid var(--accent);
+}
+.affil .org {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.affil .meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--mute);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.affil .desc {
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+/* ===== CONTEXT BOX ===== */
+.context-box {
+  background: var(--paper-deep);
+  border: 1px solid var(--paper-shadow);
+  padding: 30px 36px;
+  margin-top: 30px;
+  position: relative;
+}
+.context-box::before {
+  content: 'CONTEXT';
+  position: absolute;
+  top: -10px;
+  left: 24px;
+  background: var(--paper);
+  padding: 0 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  color: var(--classified);
+  font-weight: 700;
+}
+.context-box p {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+.context-box p + p { margin-top: 12px; }
+
+/* ===== SOURCES ===== */
+.sources-list {
+  columns: 2;
+  column-gap: 40px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.sources-list li {
+  break-inside: avoid;
+  margin-bottom: 14px;
+  list-style: none;
+  padding-left: 22px;
+  position: relative;
+  color: var(--ink-soft);
+}
+.sources-list li::before {
+  content: counter(src) '.';
+  counter-increment: src;
+  position: absolute;
+  left: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--classified);
+  top: 2px;
+}
+.sources-list { counter-reset: src; }
+.sources-list strong {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  color: var(--ink);
+  display: block;
+  font-size: 14px;
+}
+.sources-list em {
+  font-style: italic;
+  color: var(--mute);
+  font-size: 12.5px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--ink);
+  color: rgba(244,236,220,0.6);
+  padding: 40px 60px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+footer .seal {
+  width: 50px; height: 50px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 14px;
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* ===== inline citation ===== */
+.cite {
+  vertical-align: super;
+  font-size: 0.7em;
+  color: var(--classified);
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  margin: 0 1px;
+}
+
+@media (max-width: 720px) {
+  .top-strip, .header, .verdict, section, footer { padding-left: 28px; padding-right: 28px; }
+  h1.title { font-size: 38px; }
+  h2 { font-size: 28px; }
+  .verdict-headline { font-size: 22px; }
+  .stamp, .header::before { display: none; }
+  .facts-grid { grid-template-columns: 1fr; }
+  .fact { border-right: none; }
+  .assess-grid { grid-template-columns: 1fr; gap: 28px; }
+  .affils { grid-template-columns: 1fr; }
+  .sources-list { columns: 1; }
+  .score-row { grid-template-columns: 1fr 1fr; }
+  .timeline::before { left: 7px; }
+  .tl-item { grid-template-columns: 24px 1fr; gap: 14px; }
+  .tl-date { grid-column: 1 / -1; text-align: left; padding-top: 0; }
+  .tl-dot { padding-top: 6px; }
+}
+</style>
+</head>
+<body>
+
+<article class="dossier">
+
+  <div class="top-strip">
+    <span>FILE · TND-CHAIR-2026/04</span>
+    <span>OPEN-SOURCE INTELLIGENCE BRIEF</span>
+    <span>FOR INTERNAL REVIEW</span>
+  </div>
+
+  <!-- ============== HEADER ============== -->
+  <header class="header">
+    <div class="stamp">
+      <div>OSINT</div>
+      <div class="stamp-big">DOSSIER</div>
+      <div>UK · AIM</div>
+    </div>
+
+    <div class="eyebrow">Subject Profile · Incoming Chair</div>
+    <h1 class="title">Jonathan M.<br><em>Crookall</em></h1>
+    <p class="subject-line">A thirty-year HR lifer steps up to chair a tiny, scrappy AIM bicycle-and-toy maker. The unusual question isn't whether he can do it — it's whether the role is worthy of him.</p>
+
+    <div class="meta-row">
+      <span><strong>Subject:</strong> Jonathan Mark Crookall</span>
+      <span><strong>Role:</strong> Chair-designate, Tandem Group plc</span>
+      <span><strong>Effective:</strong> 17 June 2026</span>
+      <span><strong>Compiled:</strong> 19 April 2026</span>
+    </div>
+  </header>
+
+  <!-- ============== VERDICT ============== -->
+  <div class="verdict">
+    <div class="verdict-label">Bottom Line — Analyst Assessment</div>
+    <p class="verdict-headline">A <strong>safe, low-drama, well-credentialled</strong> appointment — but unconventional. Crookall is a people-and-governance specialist parachuting in to chair an AIM micro-cap; his fit is real, his commercial firepower is the open question.</p>
+    <p class="verdict-body">Four years on the Tandem board mean he is no stranger to the business; his Halfords years gave him genuine cycling-industry exposure; his recent exit from Costa and the December 2025 launch of his own advisory vehicle suggest he is ready to make Tandem a meaningful piece of a portfolio career. Nothing in the open record suggests reputational risk. What you are buying is a steady, culturally-literate chair — not a dealmaker or capital-markets operator.</p>
+
+    <div class="score-row">
+      <div class="score">
+        <div class="score-label">Sector Fit</div>
+        <div class="score-bars">
+          <div class="bar fill"></div><div class="bar fill"></div><div class="bar fill"></div><div class="bar fill"></div><div class="bar"></div>
+        </div>
+        <div class="score-note">Cycling pedigree via Halfords</div>
+      </div>
+      <div class="score">
+        <div class="score-label">Board Familiarity</div>
+        <div class="score-bars">
+          <div class="bar fill"></div><div class="bar fill"></div><div class="bar fill"></div><div class="bar fill"></div><div class="bar fill"></div>
+        </div>
+        <div class="score-note">NED since Oct 2022</div>
+      </div>
+      <div class="score">
+        <div class="score-label">Commercial / Finance</div>
+        <div class="score-bars">
+          <div class="bar fill"></div><div class="bar fill"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        </div>
+        <div class="score-note">HR-route, not P&amp;L-route</div>
+      </div>
+      <div class="score">
+        <div class="score-label">Reputational Risk</div>
+        <div class="score-bars">
+          <div class="bar fill"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        </div>
+        <div class="score-note">No flags found in open sources</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== SUBJECT SNAPSHOT ============== -->
+  <section>
+    <div class="section-num">§ 01 — Subject Snapshot</div>
+    <h2>The known <em>facts</em> on file.</h2>
+
+    <div class="facts-grid">
+      <div class="fact">
+        <div class="fact-label">Full Legal Name</div>
+        <div class="fact-value">Jonathan Mark Crookall<small>Per Companies House officer record<span class="cite">[1]</span></small></div>
+      </div>
+      <div class="fact">
+        <div class="fact-label">Date of Birth</div>
+        <div class="fact-value">October 1965 <span style="font-weight:300; color:var(--mute);">(age 60)</span><small>British nationality, resident in England<span class="cite">[1]</span></small></div>
+      </div>
+      <div class="fact">
+        <div class="fact-label">Residence</div>
+        <div class="fact-value">Yatton Keynell, Wiltshire<small>Street Farm, near Chippenham — rural Cotswolds village<span class="cite">[1]</span></small></div>
+      </div>
+      <div class="fact">
+        <div class="fact-label">Education</div>
+        <div class="fact-value">University of Cambridge<small>1985 – 1988<span class="cite">[2]</span></small></div>
+      </div>
+      <div class="fact">
+        <div class="fact-label">Profession</div>
+        <div class="fact-value">Senior HR / People Director<small>30+ years in people strategy across multiple sectors<span class="cite">[3,4]</span></small></div>
+      </div>
+      <div class="fact">
+        <div class="fact-label">Current Vehicle</div>
+        <div class="fact-value">Crookall Advisory Limited<small>Incorporated 8 December 2025 — sole director<span class="cite">[1]</span></small></div>
+      </div>
+    </div>
+
+    <div class="context-box">
+      <p><strong>Why he is suddenly available.</strong> Crookall stepped down from his Costa Coffee directorships on 10 October 2025 after roughly 5½ years as Chief People Officer. His farewell post on LinkedIn explicitly describes the move as the start of a <em>"portfolio career"</em><span class="cite">[2]</span>. Two months later he set up Crookall Advisory Limited as the holding vehicle. The Tandem chair role is the first major board appointment of that new chapter — and his first chairmanship of any listed company.</p>
+    </div>
+  </section>
+
+  <!-- ============== CAREER TIMELINE ============== -->
+  <section>
+    <div class="section-num">§ 02 — Career Trajectory</div>
+    <h2>A linear climb through <em>retail HR</em>.</h2>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-date">1985–1988</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="role-tag">Education</div>
+          <h4>University of Cambridge</h4>
+          <p>Read for a degree (subject not publicly recorded).<span class="cite">[2]</span></p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">Late 1980s–2000s</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="role-tag">Early career — Industry &amp; Financial Services</div>
+          <h4>BAE Systems → Lloyds TSB → Abbey National → Zurich Financial Services</h4>
+          <p>Began in BAE's car-manufacturing arm, where he built his employee-relations grounding. Then a string of HRD-level roles across UK banking and insurance.<span class="cite">[3]</span></p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">2008–2011</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="role-tag">Specsavers</div>
+          <h4>HR Director — Resourcing &amp; Development</h4>
+          <p>Almost three years at the global optical retailer.<span class="cite">[3,4]</span></p>
+        </div>
+      </div>
+
+      <div class="tl-item major">
+        <div class="tl-date">Oct 2011–2018</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="role-tag">Halfords plc — 7 years</div>
+          <h4>Group People Director (and latterly MD, Premium Cycling)</h4>
+          <p>His longest stint and the one most relevant to Tandem. Built Halfords' "Big Four" leadership model (clarity, strengths, recognition, genuine concern) — published as a chapter in Debra Corey's <em>Build It: A Rebel Playbook for World Class Employee Engagement</em>.<span class="cite">[5,6]</span> For his last six months at the group he ran the Premium Cycling businesses alongside the people remit — direct P&amp;L exposure to the bicycle category Tandem competes in.<span class="cite">[3]</span></p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">2017/18</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="role-tag">Aborted move</div>
+          <h4>Conviviality plc — appointment never materialised</h4>
+          <p>Trade press reported in December 2017 that he had resigned from Halfords to become Group HR Director at Conviviality (Bargain Booze / Wine Rack / Matthew Clark).<span class="cite">[7]</span> Conviviality collapsed into administration in March–April 2018 after an unpaid £30m HMRC bill came to light<span class="cite">[8]</span>. There is no public record of him actually serving in the role — the next confirmed step is Unite Students.</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">2019/20</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="role-tag">Unite Students</div>
+          <h4>Interim People Director (~6 months)</h4>
+          <p>Bridge role at the UK's largest purpose-built student-accommodation operator before joining Costa.<span class="cite">[4]</span></p>
+        </div>
+      </div>
+
+      <div class="tl-item major">
+        <div class="tl-date">Mar 2020–Oct 2025</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="role-tag">Costa Coffee (Coca-Cola Company)</div>
+          <h4>Chief People Officer · 5½ years</h4>
+          <p>Joined just as Costa was being absorbed into the Coca-Cola system post the £3.9bn 2019 acquisition — meaning he led people strategy through pandemic-era hospitality disruption and the integration into a global FMCG parent. Sat on the Costa Executive. Resigned all Costa group directorships on 10 October 2025.<span class="cite">[1,2,9]</span></p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">Oct 2022–present</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="role-tag">Tandem Group plc — Non-Executive Director</div>
+          <h4>Joined the board ahead of the chair role</h4>
+          <p>Appointed NED on 20 October 2022 — meaning he will have nearly four years on the board by the time he takes the chair, and is fully up the curve on the business and its executive team (CEO Peter Kimberley, CFO Gurvinder Kaur).<span class="cite">[1,10]</span></p>
+        </div>
+      </div>
+
+      <div class="tl-item major">
+        <div class="tl-date">17 June 2026</div>
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="role-tag">Tandem Group plc — succession event</div>
+          <h4>Becomes Chair on conclusion of AGM</h4>
+          <p>Succeeds Steve Grant, who steps down after six years in the chair. The transition was announced to the market on 23 March 2026.<span class="cite">[10]</span></p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============== ASSESSMENT ============== -->
+  <section>
+    <div class="section-num">§ 03 — Assessment</div>
+    <h2>Strengths and <em>question marks</em>.</h2>
+
+    <div class="assess-grid">
+      <div class="assess-col strengths">
+        <h3>Strengths in his column</h3>
+        <ul>
+          <li><div><strong>Cycling-industry literacy</strong><span>Ran Halfords' Premium Cycling business and was group HR director there for seven years. Tandem's flagship brands include Dawes, Claud Butler, Falcon and Squish — exactly the category he knows.</span></div></li>
+          <li><div><strong>Four years already on the board</strong><span>Not a parachuted-in chair. Knows the management team, the product mix, the pension scheme and the cap table.</span></div></li>
+          <li><div><strong>Multi-sector breadth</strong><span>Defence, banking, insurance, optical, automotive retail, hospitality, FMCG. Few HR leaders have a CV that broad.</span></div></li>
+          <li><div><strong>Public sector and DE&amp;I credibility</strong><span>Long-time trustee of ENEI (Employers Network for Equality &amp; Inclusion); deputy chair of the Employers' Forum for Reducing Re-offending during his Halfords years.</span></div></li>
+          <li><div><strong>No public reputational baggage</strong><span>No litigation, no regulatory action, no controversy surfaced in open-source review. Quiet, unglamorous CV — which for an AIM chair is precisely what you want.</span></div></li>
+          <li><div><strong>Cambridge degree, October 1965 birthday</strong><span>Establishment-pedigree credentials — useful for City and AIM-investor optics — and at 60, comfortably in standard non-exec career-stage.</span></div></li>
+        </ul>
+      </div>
+
+      <div class="assess-col concerns">
+        <h3>Question marks</h3>
+        <ul>
+          <li><div><strong>HR-to-Chair is the rarer path</strong><span>Listed-company chairs typically come up via CEO, CFO or finance/M&amp;A backgrounds. Crookall's lever is people, governance and culture — not commercial growth or capital allocation. Fine for steady-state; less obvious if Tandem hits choppy water or wants a transformational deal.</span></div></li>
+          <li><div><strong>First-time chair of any plc</strong><span>He has been a NED, a trustee and a senior executive — but never previously held the chair of a publicly listed company. There is execution risk in any first chairmanship, even a small one.</span></div></li>
+          <li><div><strong>Tandem is a £9m-cap micro-cap</strong><span>This is a portfolio-career, modest-fee chair role — not a flagship FTSE seat. The bar he has cleared is genuinely lower than his CV would suggest.</span></div></li>
+          <li><div><strong>Conviviality footnote</strong><span>His planned 2018 move to Conviviality coincided exactly with the company's collapse — almost certainly bad luck rather than bad judgement (he likely never started), but it's a curious gap in the published narrative that an investor may want explained.</span></div></li>
+          <li><div><strong>Heavy NED exposure to one sector</strong><span>Crookall Advisory + Tandem chair is the visible portfolio so far. Portfolio chairs typically build a balanced book of two or three seats; if Tandem is the only public-company role for any length of time, expect questions about focus and bandwidth utilisation.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== AFFILIATIONS ============== -->
+  <section>
+    <div class="section-num">§ 04 — Other Affiliations &amp; Public Footprint</div>
+    <h2>Beyond the <em>day job</em>.</h2>
+
+    <div class="affils">
+      <div class="affil">
+        <div class="org">ENEI — Employers Network for Equality &amp; Inclusion</div>
+        <div class="meta">Trustee · 2016–2022 (registered as Onvero Ltd)</div>
+        <div class="desc">UK not-for-profit working with employers on workplace equality, inclusion and diversity practice.<span class="cite">[1,11]</span></div>
+      </div>
+      <div class="affil">
+        <div class="org">Employers' Forum for Reducing Re-offending</div>
+        <div class="meta">Deputy Chairman (during Halfords tenure)</div>
+        <div class="desc">Industry body that lobbied for hiring practices that give ex-offenders a route back into work — Halfords-linked CSR work.<span class="cite">[3]</span></div>
+      </div>
+      <div class="affil">
+        <div class="org">By Brook Valley Academy Trust</div>
+        <div class="meta">Director · April 2012 (very brief)</div>
+        <div class="desc">Local Wiltshire school trust; appointment on his own doorstep, served only weeks. Likely a transitional formality.<span class="cite">[1]</span></div>
+      </div>
+      <div class="affil">
+        <div class="org">Published thought-leadership</div>
+        <div class="meta">Chapter author · CIPD &amp; CRF speaker</div>
+        <div class="desc">Featured chapter ("Creating a leadership model that drives results") in Debra Corey's <em>Build It: A Rebel Playbook for World-Class Employee Engagement</em>; CIPD webinar contributor; recent CRF panel on the changing role of the HR leader.<span class="cite">[5,6,2]</span></div>
+      </div>
+    </div>
+
+    <div class="context-box">
+      <p><strong>Digital footprint.</strong> Active LinkedIn presence (Chippenham-based profile) but no other public-facing social-media footprint located. No published interviews suggesting strong personal political affiliations. Tone of public material is carefully professional — engagement, leadership, employee voice, DE&amp;I — with no edges that could embarrass a board.</p>
+      <p><strong>Tandem context.</strong> The company sells bicycles, e-mobility, golf, toys and home/garden goods (brands include Dawes, Claud Butler, Falcon, Squish, Ben Sayers, plus licensed Disney/Marvel/Hot Wheels wheeled toys). Market cap roughly £8–10m on AIM, ~73 employees. Steve Grant's six-year chairmanship saw the group navigate a small but volatile consumer-goods portfolio; Crookall inherits a stable but small business.<span class="cite">[10,12,13]</span></p>
+    </div>
+  </section>
+
+  <!-- ============== SOURCES ============== -->
+  <section>
+    <div class="section-num">§ 05 — Sources</div>
+    <h2>Where this came <em>from</em>.</h2>
+
+    <ol class="sources-list">
+      <li><strong>Companies House (GOV.UK)</strong><br>Officer appointments record for Jonathan Mark Crookall — DOB, residence, all 14 directorships including Tandem, Costa group entities, Crookall Advisory Ltd. <em>find-and-update.company-information.service.gov.uk</em></li>
+      <li><strong>LinkedIn — Jonathan Crookall (Chippenham, England)</strong><br>Career history, Costa farewell post, portfolio-career declaration, CRF panel reference. <em>linkedin.com/in/jonathan-crookall-bb524b1</em></li>
+      <li><strong>HR Magazine</strong><br>"Jonathan Crookall, People director, Halfords" — career précis including BAE, Lloyds TSB, Abbey National, Zurich, Specsavers, Halfords. <em>hrmagazine.co.uk</em></li>
+      <li><strong>The MBS Group</strong><br>"Costa appoints Jonathan Crookall as chief people officer" (April 2020) — Unite Students interim role, Halfords/Specsavers tenures. <em>thembsgroup.co.uk</em></li>
+      <li><strong>Cycling Industry News</strong><br>"Tandem Group appoints Jonathan Crookall as non-exec director" (Oct 2022) — Tandem appointment plus career confirmation. <em>cyclingindustry.news</em></li>
+      <li><strong>Rebel Playbook (Debra Corey)</strong><br>Profile and full interview transcript — Halfords leadership model. <em>rebelplaybook.com</em></li>
+      <li><strong>Retail Week</strong><br>"Conviviality poaches Halfords people director" (Dec 2017) — the planned Conviviality move. <em>retail-week.com</em></li>
+      <li><strong>The Spirits Business / Retail Gazette</strong><br>Conviviality collapse timeline (March–April 2018) — context for the aborted move. <em>thespiritsbusiness.com / retailgazette.co.uk</em></li>
+      <li><strong>The Org / Crunchbase / Official Board</strong><br>Cross-references for Costa CPO role and educational background. <em>theorg.com / crunchbase.com / theofficialboard.com</em></li>
+      <li><strong>Tandem Group plc — RNS &amp; corporate site</strong><br>Board succession announcement (23 March 2026); board biographies. <em>tandemgroupplc.co.uk</em>; mirrored on TradingView and MarketScreener.</li>
+      <li><strong>Tandem Group plc Annual Report &amp; Accounts 2023</strong><br>Board biographies including J Crookall — confirms Oct 2022 appointment and 30+ years' people experience. <em>annualreports.com / tandemgroupplc.co.uk</em></li>
+      <li><strong>Hargreaves Lansdown / Stockopedia / Stock Analysis</strong><br>Tandem Group plc market cap, share count, recent financial position. <em>hl.co.uk / stockopedia.com / stockanalysis.com</em></li>
+      <li><strong>RocketReach</strong><br>Cross-reference for residence (Yatton Keynell) and prior employer list. <em>rocketreach.co</em></li>
+    </ol>
+
+    <div class="context-box" style="margin-top: 36px;">
+      <p style="font-style: italic; color: var(--mute); font-size: 14px;"><strong style="color:var(--classified); font-style: normal;">Methodological note.</strong> All material above derives exclusively from publicly available, open-source records (regulatory filings, company announcements, trade press, LinkedIn). No private, paywalled-investigative, or unverifiable third-party sources have been used. Where the public record is silent — for example on the Conviviality engagement, or on his exact Cambridge subject — the brief flags the gap rather than guesses. Compiled 19 April 2026.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div>END OF BRIEF · TND-CHAIR-2026/04</div>
+    <div class="seal">JC</div>
+    <div>NEXT REVIEW · POST-AGM 17 JUN 2026</div>
+  </footer>
+
+</article>
+
+</body>
+</html>
